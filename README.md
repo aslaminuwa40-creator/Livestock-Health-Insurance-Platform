@@ -6,25 +6,34 @@ The Livestock Health Insurance Platform is an innovative IoT-enabled insurance s
 
 ## Architecture
 
-The platform consists of two main smart contracts:
+The platform consists of three interconnected smart contracts:
 
-### 1. Animal Health Oracle (`animal-health-oracle`)
-- **Purpose**: Integration with IoT health monitors and veterinary disease databases
+### 1. Animal Health Monitor (`animal-health-monitor`)
+- **Purpose**: IoT wearable integration for livestock vital signs and behavior monitoring
 - **Features**:
-  - Real-time health data collection from IoT devices
-  - Disease outbreak monitoring and alerts
-  - Health score calculation and trend analysis
-  - Integration with veterinary databases
-  - Automated health status updates
+  - Real-time health data collection from IoT wearable devices
+  - Vital sign monitoring (heart rate, temperature, activity levels)
+  - Behavioral pattern analysis and anomaly detection
+  - Health score calculation and trending
+  - Early warning systems for health deterioration
 
-### 2. Mortality Claim Processor (`mortality-claim-processor`)
-- **Purpose**: Automated claim processing for livestock mortality due to disease or extreme weather
+### 2. Disease Outbreak Oracle (`disease-outbreak-oracle`)
+- **Purpose**: Integration with veterinary databases and government health alerts for disease tracking
 - **Features**:
-  - Automated mortality claim validation
-  - Weather data integration for extreme weather claims
-  - Disease-related death verification
-  - Payout calculation and processing
-  - Fraud detection and prevention
+  - External data source integration and validation
+  - Real-time disease outbreak alerts and mapping
+  - Geographic risk zone assessment
+  - Predictive analytics for disease spread patterns
+  - Risk assessment based on geographical proximity
+
+### 3. Mortality Claims Processor (`mortality-claims-processor`)
+- **Purpose**: Automated claim processing for livestock mortality based on health metrics and outbreak data
+- **Features**:
+  - Policy management and premium collection
+  - Automated claim triggering based on parametric conditions
+  - Multi-source claim validation using health and outbreak data
+  - Transparent payout calculation and distribution
+  - Comprehensive audit trail maintenance
 
 ## Technology Stack
 
@@ -62,19 +71,27 @@ The platform consists of two main smart contracts:
 
 ## Smart Contract Functions
 
-### Animal Health Oracle
-- `register-animal`: Register a new animal with IoT device
+### Animal Health Monitor
+- `register-animal`: Register a new animal with IoT wearable device
 - `update-health-data`: Update health metrics from IoT sensors
-- `get-health-status`: Retrieve current health status
-- `report-disease-outbreak`: Report disease outbreak in area
-- `calculate-risk-score`: Calculate insurance risk based on health data
+- `get-health-status`: Retrieve current health status and trends
+- `calculate-health-score`: Calculate comprehensive health score
+- `set-health-thresholds`: Configure alert thresholds for vital signs
 
-### Mortality Claim Processor
+### Disease Outbreak Oracle
+- `report-disease-outbreak`: Report disease outbreak in geographical area
+- `update-outbreak-status`: Update existing outbreak information
+- `get-risk-level`: Get disease risk level for specific location
+- `register-data-source`: Register external veterinary data sources
+- `validate-outbreak-data`: Validate incoming outbreak information
+
+### Mortality Claims Processor
 - `create-policy`: Create new insurance policy for livestock
 - `report-mortality`: Report animal death for claim processing
 - `process-claim`: Automated claim validation and processing
-- `verify-cause-of-death`: Verify mortality cause against health data
-- `calculate-payout`: Calculate insurance payout amount
+- `verify-cause-of-death`: Verify mortality cause using health and outbreak data
+- `calculate-payout`: Calculate insurance payout based on policy terms
+- `collect-premium`: Process premium payments from policyholders
 
 ## Installation and Setup
 
