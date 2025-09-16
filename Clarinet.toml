@@ -5,15 +5,20 @@ authors = []
 telemetry = true
 cache_dir = '.\.cache'
 requirements = []
-[contracts.animal-health-oracle]
-path = 'contracts/animal-health-oracle.clar'
+[contracts.animal-health-monitor]
+path = 'contracts/animal-health-monitor.clar'
 clarity_version = 3
 epoch = '3.2'
 
-[contracts.mortality-claim-processor]
-path = 'contracts/mortality-claim-processor.clar'
+[contracts.disease-outbreak-oracle]
+path = 'contracts/disease-outbreak-oracle.clar'
 clarity_version = 3
-epoch = 'latest'
+epoch = '3.2'
+
+[contracts.mortality-claims-processor]
+path = 'contracts/mortality-claims-processor.clar'
+clarity_version = 3
+epoch = '3.2'
 [repl.analysis]
 passes = ['check_checker']
 

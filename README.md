@@ -40,8 +40,10 @@ The platform consists of three interconnected smart contracts:
 - **Blockchain**: Stacks Network
 - **Smart Contract Language**: Clarity
 - **Development Framework**: Clarinet
+- **Testing Framework**: Vitest with Clarinet SDK
 - **IoT Integration**: Health monitoring sensors and devices
 - **Data Sources**: Veterinary databases, weather APIs, disease outbreak feeds
+- **Cross-Contract Integration**: Real-time data verification between contracts
 
 ## Key Features
 
@@ -113,12 +115,32 @@ The platform consists of three interconnected smart contracts:
 
 4. **Run Tests**
    ```bash
-   clarinet test
+   npm test
+   # or with coverage
+   npm run test:report
    ```
 
-5. **Deploy Contracts**
+5. **Check Contract Syntax**
    ```bash
-   clarinet deploy
+   npm run check
+   # or
+   clarinet check
+   ```
+
+6. **Deploy Contracts**
+   ```bash
+   # Set up environment variables
+   cp .env.example .env
+   # Edit .env with your private key and settings
+   
+   # Deploy to testnet
+   npm run deploy
+   ```
+
+7. **Run Demo Workflow**
+   ```bash
+   # After deployment, run the demo
+   npm run demo:workflow
    ```
 
 ## Usage Examples
